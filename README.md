@@ -41,6 +41,8 @@ sustainable-research-software/
 │
 ├── README.md
 │
+├── exercises:
+│
 ├── 1-coding-practices/
 │   ├── exercises/
 │   └── solutions/
