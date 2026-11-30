@@ -364,7 +364,7 @@ We will use a command-line tool called `curl`.
 
 Keep Flask running in your first terminal.
 
-Open a **second terminal** and enter:
+Open a **second terminal** (make sure you are in the same folder, and the activate the venv again since this is where it is running) and enter:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
