@@ -45,6 +45,8 @@ docker info
 
 If Docker is working, these commands should display information about your Docker installation.
 
+If you plan to use Docker locally, make sure you have Docker Desktop installed - [Download here](https://www.docker.com/products/docker-desktop/)
+
 ---
 
 ## Part 1: Understand the project
