@@ -317,7 +317,7 @@ Git stores your version history locally. GitHub provides an online location wher
 
 You will now connect your local repository to the GitHub repository you created earlier.
 
-### Create a GitHub personal access token
+### Create a GitHub personal access token (Not required if you are using codespaces)
 
 When using HTTPS to push changes from your local Git repository, GitHub may require a personal access token rather than your account password.
 
@@ -368,6 +368,8 @@ git remote add origin https://github.com/USERNAME/pythagoras-calculator.git
 ```
 
 Replace the URL with the address of your own repository.
+
+If this says "Error: remote origin already exists", move on to the next step to check that it is already there.
 
 Check that the remote has been added:
 
