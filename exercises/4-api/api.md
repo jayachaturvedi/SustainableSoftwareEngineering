@@ -194,7 +194,7 @@ You should see Flask report that the application is running, usually at:
 http://127.0.0.1:5000
 ```
 
-Open this address in your browser.
+Open this address in your browser. On Codespaces, you should get a pop-up (bottom right) asking to open it in browser. This will be a different address.
 
 You should see:
 
