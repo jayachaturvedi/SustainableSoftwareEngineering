@@ -385,7 +385,7 @@ Important teaching notes:
 - Keep the server process running while testing.
 - Stop it with `Ctrl + C`.
 
-Do not assume that `127.0.0.1` in a student's browser refers to the Codespace. In Codespaces, use the forwarded URL when accessing the service from outside the Codespace terminal.
+Do not assume that `127.0.0.1` refers to the Codespace. In Codespaces, use the forwarded URL when accessing the service from outside the Codespace terminal.
 
 ## 11. Troubleshooting
 
