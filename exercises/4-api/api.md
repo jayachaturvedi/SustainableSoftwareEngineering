@@ -108,18 +108,26 @@ Create `app.py`.
 Start with this code:
 
 ```python
+# Import the tools we need from Flask
 from flask import Flask, request, jsonify
+
+# Import our Pythagoras calculation function from another Python file
 from pythagoras import calculate_hypotenuse
 
+# Create a Flask application
 app = Flask(__name__)
 
-
+# Define the homepage route (the URL "/")
 @app.route("/")
 def home():
+    # Return a message when someone visits the homepage
     return "Pythagoras API is running"
 
-
+# Check whether this Python file is being run directly
 if __name__ == "__main__":
+
+    # Start the Flask development server
+    # debug=True enables automatic reloading and helpful error messages
     app.run(debug=True)
 ```
 
