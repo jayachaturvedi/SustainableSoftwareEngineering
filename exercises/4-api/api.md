@@ -45,6 +45,13 @@ A virtual environment keeps this practical's Python packages separate from other
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+Here:
+
+`python3` runs Python 3
+
+`-m venv` tells Python to use its built-in virtua environment module to create an environment
+
+`.venv` is the name of the directory where the virtual environment will be created.
 
 **Windows PowerShell:**
 
