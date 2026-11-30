@@ -91,26 +91,41 @@ Explain:
 This solution accepts JSON, validates it, calls the calculation function, and returns JSON.
 
 ```python
+# Import the tools we need from Flask
 from flask import Flask, request, jsonify
+
+# Import the Pythagoras calculation function from our other Python file
 from pythagoras import calculate_hypotenuse
 
+# Create a Flask application
 app = Flask(__name__)
 
-
+# Define the homepage route
+# When someone visits the root URL ("/"), this function will run
 @app.route("/")
 def home():
+    # Send a simple message back to the user
     return "Pythagoras API is running"
 
 
+# Define a route for calculating the hypotenuse
+# This route accepts POST requests, which allow us to send data to the API
 @app.route("/hypotenuse", methods=["POST"])
 def hypotenuse():
+
+    # Check whether the request contains JSON data
+    # If it does not, return an error message with status code 415
     if not request.is_json:
         return jsonify({
             "error": "Request body must be JSON"
         }), 415
 
+    # Retrieve the JSON data sent to the API
+    # silent=True prevents Flask from raising an error if the JSON is invalid
     data = request.get_json(silent=True)
 
+    # Check that the received data is a JSON object (dictionary)
+    # For example: {"side_a": 3, "side_b": 4}
     if not isinstance(data, dict):
         return jsonify({
             "error": "Request body must be a JSON object"
@@ -121,9 +136,10 @@ def hypotenuse():
             "error": "Both side_a and side_b are required"
         }), 400
 
+    # Extract the two side lengths from the JSON data
     side_a = data["side_a"]
     side_b = data["side_b"]
-
+    
     # Reject booleans explicitly: bool is a subclass of int in Python.
     if (
         isinstance(side_a, bool)
@@ -135,19 +151,29 @@ def hypotenuse():
             "error": "Side lengths must be numbers"
         }), 400
 
+    # Check that both side lengths are greater than zero
+    # A side length cannot be zero or negative
     if side_a <= 0 or side_b <= 0:
         return jsonify({
             "error": "Side lengths must be positive"
         }), 400
 
+    # Call our Pythagoras function to calculate the hypotenuse
+    # Pass the two side lengths into the function
     result = calculate_hypotenuse(side_a, side_b)
 
+    # Send the calculated result back as JSON
+    # Status code 200 means the request was successful
     return jsonify({
         "hypotenuse": result
     }), 200
 
 
+# Check whether this Python file is being run directly
 if __name__ == "__main__":
+
+    # Start the Flask development server
+    # debug=True enables automatic reloading and detailed error messages
     app.run(debug=True)
 ```
 
@@ -306,21 +332,35 @@ A simple JavaScript example using `fetch`:
 
 ```javascript
 async function calculateHypotenuse() {
+
+    // Send a request to our Flask API
+    // fetch() allows JavaScript to communicate with another application
     const response = await fetch("http://127.0.0.1:5000/hypotenuse", {
+
+        // Use POST because we are sending data to the API
         method: "POST",
+
+        // Tell Flask that the data we are sending is in JSON format
         headers: {
             "Content-Type": "application/json"
         },
+
+        // Convert our JavaScript data into JSON so Flask can understand it
+        // We are sending two side lengths: 3 and 4
         body: JSON.stringify({
             side_a: 3,
             side_b: 4
         })
     });
 
+    // Wait for the API response and convert the JSON response into JavaScript data
     const result = await response.json();
+
+    // Display the result in the browser's developer console
     console.log(result);
 }
 
+// Call the function to execute the calculation
 calculateHypotenuse();
 ```
 
