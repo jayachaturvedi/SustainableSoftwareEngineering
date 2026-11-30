@@ -301,6 +301,19 @@ You should see:
 
 Your application is now running inside a Docker container.
 
+If you get an error saying the port is already in use, this might be from the previous Flask API practical. You can either go to the terminal where this is running and hit Ctrl+C to end it, and try this. Or you can change the port here to 5001 as:
+
+```bash
+docker run -d -p 5001:5000 --name pythagoras-container pythagoras-api
+```
+
+If you get an error that the container name is already being used, this could be from the previous failed attempt. Try:
+
+```bash
+docker rm pythagoras-container
+```
+and then try it again.
+
 ### Test the API
 
 You can use `curl` to send a request to the API:
