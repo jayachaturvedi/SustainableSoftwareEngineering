@@ -1,19 +1,30 @@
 # Solutions: Pythagoras Flask API
 
-**Suggested approach:** Build the API incrementally. First demonstrate a successful request, then introduce validation and discuss the sustainability implications.
-
 ## 1. Why Flask?
 
 Flask is a good fit for this introductory exercise:
 
 - It is lightweight and has a small amount of setup.
 - Its route functions make the relationship between URL, HTTP method and Python function clear.
-- It lets students focus on the request–response model without introducing a larger framework's additional concepts.
+- It lets us focus on the request–response model without introducing a larger framework's additional concepts.
 - It is widely used for small Python web applications and APIs.
 
-FastAPI is also a strong option, especially when teaching type hints, automatic API documentation and asynchronous endpoints. For this class, Flask is likely the simpler starting point. The example below is synchronous; it does not attempt to teach asynchronous programming.
+FastAPI is also a strong option, especially when using type hints, automatic API documentation and asynchronous endpoints. Flask provides a simpler starting point for this practical.
 
-## 2. Expected project structure
+This practical demonstrates how to connect a JavaScript application to a Python Pythagoras API using HTTP requests and JSON.
+
+Applications written in different programming languages can communicate with one another through a service-based architecture. JavaScript does not need to know how the Pythagoras calculation works; it simply sends data to the Python API and receives the result.
+
+There are two ways to run the JavaScript client:
+
+1. Directly in the browser's Developer Console, without creating an HTML file.
+2. Through a simple HTML webpage containing a button.
+
+---
+
+## 2. Project structure and dependencies
+
+The basic project structure is:
 
 ```text
 pythagoras-api/
@@ -22,86 +33,179 @@ pythagoras-api/
 └── requirements.txt
 ```
 
-`requirements.txt`:
+If you also create an HTML and JavaScript client, the structure becomes:
+
+```text
+pythagoras-api/
+├── app.py
+├── pythagoras.py
+├── index.html
+├── script.js
+├── requirements.txt
+└── .venv/
+```
+
+The files have the following purposes:
+
+- `pythagoras.py` contains the mathematical calculation.
+- `app.py` creates the Flask API.
+- `index.html` provides a simple webpage with a button.
+- `script.js` sends requests to the Flask API.
+- `requirements.txt` lists the Python packages required by the project.
+- `.venv/` contains the Python virtual environment.
+
+### requirements.txt
+
+The project uses Flask to create the API and Flask-CORS to allow browser-based JavaScript clients to communicate with it when they are running on different origins.
 
 ```text
 Flask
+flask-cors
 ```
 
-Install:
+Activate the virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-For a reproducible teaching environment, you can pin the Flask version after checking the version used in your course environment. The unpinned requirement above is simpler for the first exercise.
+---
 
-## 3. Calculation module: `pythagoras.py`
+## 3. Calculation module: pythagoras.py
+
+The first step is to create a Python function that performs the mathematical calculation.
+
+In `pythagoras.py`:
 
 ```python
 import math
 
 
+# Calculate the hypotenuse using Pythagoras' theorem
 def calculate_hypotenuse(side_a, side_b):
+
+    # Check that both side lengths are positive
     if side_a <= 0 or side_b <= 0:
         raise ValueError("Side lengths must be positive")
 
+    # Calculate and return the hypotenuse
     return math.sqrt(side_a**2 + side_b**2)
 ```
 
-Teaching point: keep the mathematical calculation separate from the web layer. This function can be unit-tested independently and reused by other parts of the application.
+This function takes two side lengths as arguments and returns the calculated hypotenuse.
 
-## 4. Minimal Flask app: first milestone
-
-Start with:
+For example:
 
 ```python
-from flask import Flask, request, jsonify
-from pythagoras import calculate_hypotenuse
+result = calculate_hypotenuse(3, 4)
+print(result)
+```
 
+Expected output:
+
+```text
+5.0
+```
+
+The calculation is kept separate from the Flask application. This means the function can be reused by other parts of the software without needing to interact with the API.
+
+---
+
+## 4. Minimal Flask application: first version
+
+Before creating the calculation endpoint, we can start with a minimal Flask application.
+
+In `app.py`:
+
+```python
+# Import Flask
+from flask import Flask
+
+# Create a Flask application
 app = Flask(__name__)
 
 
+# Define the homepage route
 @app.route("/")
 def home():
+    # Return a message when someone visits the homepage
     return "Pythagoras API is running"
 
 
+# Start the Flask development server when this file is run directly
 if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-Run:
+Start the application:
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000/` locally. In Codespaces, open the forwarded port 5000 from the Ports panel.
+You should see something similar to:
 
-Explain:
+```text
+Running on http://127.0.0.1:5000
+```
+
+Open the following address in your browser:
+
+```text
+http://127.0.0.1:5000/
+```
+
+You should see:
+
+```text
+Pythagoras API is running
+```
+
+In GitHub Codespaces, open the forwarded port 5000 from the Ports panel instead of using the local address directly.
+
+### Understanding the Flask code
+
 - `Flask(__name__)` creates the application.
 - `@app.route("/")` maps a URL path to a Python function.
 - The function's return value becomes the HTTP response.
 - `app.run()` starts the development server.
-- `debug=True` is convenient during local teaching, but should not be used for a publicly deployed production service.
+- `debug=True` enables automatic reloading and more detailed error messages during development. It should not be enabled for a publicly deployed production service.
 
-## 5. Complete API solution: `app.py`
+---
 
-This solution accepts JSON, validates it, calls the calculation function, and returns JSON.
+## 5. Complete Flask API solution: app.py
+
+The next step is to add an endpoint that accepts two side lengths, calculates the hypotenuse and returns the result as JSON.
+
+The API also validates the incoming data and returns appropriate error messages if the request is invalid.
+
+In `app.py`:
 
 ```python
 # Import the tools we need from Flask
 from flask import Flask, request, jsonify
 
+# Import CORS to allow cross-origin requests
+from flask_cors import CORS
+
 # Import the Pythagoras calculation function from our other Python file
 from pythagoras import calculate_hypotenuse
+
 
 # Create a Flask application
 app = Flask(__name__)
 
+# Enable CORS so that browser-based JavaScript can communicate with the API
+CORS(app)
+
+
 # Define the homepage route
-# When someone visits the root URL ("/"), this function will run
 @app.route("/")
 def home():
     # Send a simple message back to the user
@@ -109,12 +213,11 @@ def home():
 
 
 # Define a route for calculating the hypotenuse
-# This route accepts POST requests, which allow us to send data to the API
+# This route accepts POST requests
 @app.route("/hypotenuse", methods=["POST"])
 def hypotenuse():
 
     # Check whether the request contains JSON data
-    # If it does not, return an error message with status code 415
     if not request.is_json:
         return jsonify({
             "error": "Request body must be JSON"
@@ -125,12 +228,12 @@ def hypotenuse():
     data = request.get_json(silent=True)
 
     # Check that the received data is a JSON object (dictionary)
-    # For example: {"side_a": 3, "side_b": 4}
     if not isinstance(data, dict):
         return jsonify({
             "error": "Request body must be a JSON object"
         }), 400
 
+    # Check that both side lengths have been provided
     if "side_a" not in data or "side_b" not in data:
         return jsonify({
             "error": "Both side_a and side_b are required"
@@ -139,8 +242,9 @@ def hypotenuse():
     # Extract the two side lengths from the JSON data
     side_a = data["side_a"]
     side_b = data["side_b"]
-    
-    # Reject booleans explicitly: bool is a subclass of int in Python.
+
+    # Check that both values are numbers
+    # Booleans are explicitly rejected because bool is a subclass of int in Python
     if (
         isinstance(side_a, bool)
         or isinstance(side_b, bool)
@@ -152,14 +256,12 @@ def hypotenuse():
         }), 400
 
     # Check that both side lengths are greater than zero
-    # A side length cannot be zero or negative
     if side_a <= 0 or side_b <= 0:
         return jsonify({
             "error": "Side lengths must be positive"
         }), 400
 
-    # Call our Pythagoras function to calculate the hypotenuse
-    # Pass the two side lengths into the function
+    # Call the Pythagoras function to calculate the hypotenuse
     result = calculate_hypotenuse(side_a, side_b)
 
     # Send the calculated result back as JSON
@@ -173,31 +275,103 @@ def hypotenuse():
 if __name__ == "__main__":
 
     # Start the Flask development server
-    # debug=True enables automatic reloading and detailed error messages
     app.run(debug=True)
 ```
 
-### Why these checks?
+### Understanding the validation
 
-1. `request.is_json` checks that the client sent a JSON content type. `415` indicates an unsupported media type.
-2. `get_json(silent=True)` avoids raising an exception for malformed JSON; the result is checked.
-3. The dictionary check ensures the JSON body is an object with key/value pairs.
-4. The required-key check gives a clear error when a side is missing.
+The API performs several checks before attempting the calculation:
+
+1. `request.is_json` checks that the client sent a JSON content type. Status code `415` indicates an unsupported media type.
+2. `request.get_json(silent=True)` retrieves the JSON data without raising an exception for malformed JSON.
+3. The dictionary check ensures the JSON body is an object containing key/value pairs.
+4. The required-key check ensures that both `side_a` and `side_b` have been provided.
 5. The type check rejects strings, arrays, objects and booleans.
-6. The positive-value check enforces the mathematical requirement.
-7. The calculation remains in `pythagoras.py`, separate from HTTP handling.
+6. The positive-value check ensures that both side lengths are greater than zero.
+7. The calculation remains in `pythagoras.py`, separate from the HTTP handling.
 
-For a teaching exercise, `400` is a reasonable response for malformed or invalid request data. More elaborate APIs may distinguish different validation failures in greater detail.
+### Understanding the HTTP status codes
 
-## 6. Test the successful request
+| Status code | Meaning | When it is used |
+|---|---|---|
+| `200` | OK | The calculation was successful. |
+| `400` | Bad Request | The supplied data is missing or invalid. |
+| `415` | Unsupported Media Type | The request was not sent as JSON. |
 
-Start the server in one terminal:
+---
+
+## 6. Understanding CORS
+
+CORS stands for **Cross-Origin Resource Sharing**.
+
+Browsers apply security restrictions that control which websites and applications can communicate with other servers.
+
+An origin consists of the protocol, hostname and port. For example:
+
+- `http://127.0.0.1:5000`
+- `http://127.0.0.1:8000`
+
+These are different origins because they use different ports.
+
+In this practical, the JavaScript client and Flask API may be running at different origins. For example:
+
+- The HTML webpage may be opened directly from a file.
+- Alternatively, the HTML webpage may be served on port `8000`.
+- The Flask API may be running on port `5000`.
+
+The browser can block communication between them unless the API allows the request.
+
+### Enabling CORS in Flask
+
+We use Flask-CORS to enable cross-origin requests.
+
+First, install the package if it is not already installed:
+
+```bash
+pip install flask-cors
+```
+
+Then import it:
+
+```python
+from flask_cors import CORS
+```
+
+Enable it after creating the Flask application:
+
+```python
+app = Flask(__name__)
+CORS(app)
+```
+
+The complete Flask application in section 5 already includes this configuration.
+
+For this practical, allowing all origins is convenient. In a real application, CORS should be configured to allow only trusted origins.
+
+**When is CORS needed?**
+
+- Running JavaScript in the Developer Console of the Flask homepage: CORS is not normally needed because the webpage and API share the same origin.
+- Opening `index.html` directly from your computer: the browser treats the file as a separate origin, usually `null`, so CORS is needed.
+- Serving `index.html` through a separate local web server: CORS is needed because the webpage and Flask API use different ports.
+- Using GitHub Codespaces: CORS may be needed when the webpage and API use different forwarded URLs or ports.
+
+---
+
+## 7. Testing the API using curl
+
+Before connecting JavaScript, it is useful to test the API independently.
+
+This helps confirm that Flask and the calculation function are working correctly.
+
+Start the Flask server in one terminal:
 
 ```bash
 python app.py
 ```
 
-In a second terminal:
+Keep it running.
+
+Open a second terminal and send a POST request:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
@@ -209,7 +383,7 @@ Expected response:
 
 ```json
 {
-  "hypotenuse": 5.0
+    "hypotenuse": 5.0
 }
 ```
 
@@ -225,15 +399,17 @@ Expected response:
 
 ```json
 {
-  "hypotenuse": 13.0
+    "hypotenuse": 13.0
 }
 ```
 
 JSON property order and whitespace are not significant.
 
-## 7. Test invalid requests
+---
 
-Examples to demonstrate:
+## 8. Testing invalid requests
+
+The API should also handle invalid input and return useful error messages.
 
 ### Missing value
 
@@ -243,7 +419,15 @@ curl -X POST http://127.0.0.1:5000/hypotenuse \
   -d '{"side_a": 3}'
 ```
 
-Expected status: `400`.
+Expected status code: `400`.
+
+Expected response:
+
+```json
+{
+    "error": "Both side_a and side_b are required"
+}
+```
 
 ### String instead of a number
 
@@ -253,7 +437,15 @@ curl -X POST http://127.0.0.1:5000/hypotenuse \
   -d '{"side_a": "three", "side_b": 4}'
 ```
 
-Expected status: `400`.
+Expected status code: `400`.
+
+Expected response:
+
+```json
+{
+    "error": "Side lengths must be numbers"
+}
+```
 
 ### Zero side
 
@@ -263,17 +455,29 @@ curl -X POST http://127.0.0.1:5000/hypotenuse \
   -d '{"side_a": 0, "side_b": 4}'
 ```
 
-Expected status: `400`.
+Expected status code: `400`.
+
+Expected response:
+
+```json
+{
+    "error": "Side lengths must be positive"
+}
+```
 
 ### No JSON content type
 
-Send a request without the JSON content type. Expected status: `415`.
+Send a request without the JSON content type.
 
-## 8. Optional: automated API tests
+Expected status code: `415`.
 
-If time permits, introduce Flask's built-in test client. It allows requests to be made against the application without manually starting a server.
+---
 
-Create `test_api.py`:
+## 9. Optional: Automated API tests
+
+Flask provides a built-in test client. It allows requests to be made against the application without manually starting the server.
+
+Create a file called `test_api.py`:
 
 ```python
 import unittest
@@ -311,109 +515,4 @@ class TestPythagorasAPI(unittest.TestCase):
             json={"side_a": 0, "side_b": 4}
         )
 
-        self.assertEqual(response.status_code, 400)
-
-
-if __name__ == "__main__":
-    unittest.main()
-```
-
-Run:
-
-```bash
-python -m unittest -v
-```
-
-This is a useful link to the previous unit-testing practical: students can test not only the calculation function, but also the API interface.
-
-## 9. Optional JavaScript client
-
-A simple JavaScript example using `fetch`:
-
-```javascript
-async function calculateHypotenuse() {
-
-    // Send a request to our Flask API
-    // fetch() allows JavaScript to communicate with another application
-    const response = await fetch("http://127.0.0.1:5000/hypotenuse", {
-
-        // Use POST because we are sending data to the API
-        method: "POST",
-
-        // Tell Flask that the data we are sending is in JSON format
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        // Convert our JavaScript data into JSON so Flask can understand it
-        // We are sending two side lengths: 3 and 4
-        body: JSON.stringify({
-            side_a: 3,
-            side_b: 4
-        })
-    });
-
-    // Wait for the API response and convert the JSON response into JavaScript data
-    const result = await response.json();
-
-    // Display the result in the browser's developer console
-    console.log(result);
-}
-
-// Call the function to execute the calculation
-calculateHypotenuse();
-```
-
-Expected result in the console:
-
-```javascript
-{ hypotenuse: 5 }
-```
-
-Important notes:
-- The JavaScript client does not import the Python function.
-- It sends an HTTP request and reads a JSON response.
-- If the browser page and API have different origins, the browser's same-origin policy applies. Configure Flask-CORS (or an equivalent appropriate CORS policy) if cross-origin browser access is required.
-- A Node.js client or a browser page served from the same origin can avoid some cross-origin setup issues, depending on the environment.
-
-## 10. Codespaces notes
-
-- Start Flask with `python app.py`.
-- Open the Ports panel.
-- Make port `5000` visible and open its forwarded address.
-- Use that forwarded URL in browser or client requests.
-- Keep the server process running while testing.
-- Stop it with `Ctrl + C`.
-
-Do not assume that `127.0.0.1` refers to the Codespace. In Codespaces, use the forwarded URL when accessing the service from outside the Codespace terminal.
-
-## 11. Troubleshooting
-
-| Problem | Likely cause / response |
-|---|---|
-| `ModuleNotFoundError: No module named 'flask'` | Activate the virtual environment and run `python -m pip install -r requirements.txt`. |
-| `ModuleNotFoundError: No module named 'pythagoras'` | Check that `pythagoras.py` is in the same project folder as `app.py`. |
-| `Address already in use` | Another server is using port 5000. Stop it or choose another port. |
-| Browser shows `404 Not Found` | Check the URL path. The calculation endpoint is `/hypotenuse`. |
-| `405 Method Not Allowed` | The endpoint expects POST, not GET. |
-| `415 Unsupported Media Type` | Include the `Content-Type: application/json` header. |
-| Connection refused | Check that the Flask server is running and that the correct local or forwarded URL is used. |
-| Browser reports a CORS error | Configure an appropriate CORS policy if the client is on a different origin. |
-
-## 12. Discussion: service architecture and sustainability
-
-| Benefit | Sustainability connection |
-|---|---|
-| HTTP provides a common interface | Interoperability |
-| Multiple clients can use one service | Reusability |
-| Users can access a hosted service | Usability |
-| The API can evolve while retaining its interface | Extensibility |
-| Services can be separated and independently maintained | Maintainability and potential resilience |
-
-Important nuance: a service-based architecture does not automatically make software resilient. If a service becomes unavailable, clients may lose access to its functionality. Resilience requires deliberate design, such as monitoring, sensible error handling, retries where appropriate, redundancy and fallback behaviour. A single API server can itself become a single point of failure.
-
-Also distinguish a service-based architecture from microservices: this practical creates one small HTTP service. It is not necessary to split this simple calculator into multiple services.
-
-
-
-**Important:** The most important learning outcome is not Flask syntax. It is understanding that a Python function can be exposed through a standard HTTP interface, allowing clients written in other languages to use its functionality.
+        self.assertEqual(response
