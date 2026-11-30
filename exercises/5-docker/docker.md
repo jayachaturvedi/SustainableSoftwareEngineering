@@ -47,6 +47,15 @@ If Docker is working, these commands should display information about your Docke
 
 If you plan to use Docker locally, make sure you have Docker Desktop installed - [Download here](https://www.docker.com/products/docker-desktop/)
 
+To further test if it is working, you can type the following to pull and run a quick test image:
+
+```bash
+docker run hello-world
+```
+
+You will see a message "**Hello from Docker! This message shows that your installation appears to be working correctly.**" which confirms it all works.
+
+
 ---
 
 ## Part 1: Understand the project
