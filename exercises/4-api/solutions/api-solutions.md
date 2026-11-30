@@ -370,7 +370,7 @@ Expected result in the console:
 { hypotenuse: 5 }
 ```
 
-Important teaching notes:
+Important notes:
 - The JavaScript client does not import the Python function.
 - It sends an HTTP request and reads a JSON response.
 - If the browser page and API have different origins, the browser's same-origin policy applies. Configure Flask-CORS (or an equivalent appropriate CORS policy) if cross-origin browser access is required.
