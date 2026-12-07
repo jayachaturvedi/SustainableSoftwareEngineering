@@ -69,7 +69,7 @@ git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
 ```
 
-Use the email address associated with your GitHub account if you want your commits to be associated with that account.
+I would recommend using the name and email address associated with your GitHub account.
 
 You can check your configuration with:
 
