@@ -10,17 +10,6 @@ This means that another application, even one written in a different programming
 
 You will first create a working API, then improve it by handling invalid requests. There is also an optional extension where you can connect to your API using JavaScript.
 
-## Learning objectives
-
-By the end of this practical, you should be able to:
-
-- Explain the purpose of an HTTP API.
-- Describe the request–response model.
-- Create a simple API using Flask.
-- Send JSON data to an API and receive a JSON response.
-- Handle invalid requests and return suitable HTTP status codes.
-- Explain how a service can improve interoperability and reuse.
-
 ## Overview
 
 The practical is divided into three parts:
