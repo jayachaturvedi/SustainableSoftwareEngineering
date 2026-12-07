@@ -9,28 +9,6 @@ The workshop introduces five key principles of software sustainability. Each pri
 
 The practical exercises use Python and a Pythagoras calculator as a running example, allowing you to build on the same project as you explore each principle.
 
-## Learning objectives
-
-By the end of this workshop, you should have an understanding of:
-
-- Why software sustainability matters for research.
-- How good coding practices make software easier to maintain.
-- How version control helps manage changes and supports collaboration.
-- How software testing provides confidence that code works as expected.
-- How service-based architectures support interoperability and reuse.
-- How container technologies such as Docker support portability and reproducibility.
-
-## The five principles
-
-The workshop is organised around five principles of sustainable research software.
-
-| Principle | Description | Key topics |
-|---|---|---|
-| 1. Coding practices | Writing code that is understandable, organised and maintainable. | Comments, meaningful names, functions, classes and error handling. |
-| 2. Version control | Tracking changes and managing the development of software over time. | Git, GitHub, commits, branches, merging and collaboration. |
-| 3. Software testing | Checking that software behaves as expected and can be trusted. | Unit testing, test cases, assertions and automated testing. |
-| 4. Service-based architecture | Making software accessible to other applications and programming languages. | APIs, HTTP, JSON, Flask and interoperability. |
-| 5. Container technologies | Packaging software and its dependencies into portable environments. | Docker, images, containers, Dockerfiles and Docker Compose. |
 
 ## Repository structure
 
