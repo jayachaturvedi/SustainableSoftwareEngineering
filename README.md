@@ -46,12 +46,12 @@ The exact contents of each folder may vary, but you should find the relevant pra
 
 ## How to use this repository
 
-I recommend working through the principles in order, as each one builds on ideas introduced earlier in the workshop.
+I recommend working through the exercises in order, as each one builds on ideas introduced earlier in the workshop.
 
-1. Start with the materials for the first principle.
+1. Start with the materials for the first exercise.
 2. Work through the practical exercises.
 3. Experiment with the code and try to understand how it works.
-4. Move on to the next principle.
+4. Move on to the next exercise.
 5. Use the solutions only when you need help or want to check your work.
 
 ### Please try the exercises before looking at the solutions!
@@ -81,7 +81,7 @@ You can use your own computer or, where supported, GitHub Codespaces to work thr
 
 ## Further learning and additional resources
 
-The materials in this repository provide an introduction to the five principles, but there is much more to explore.
+The materials in this repository provide an introduction to sustainable software engineering, but there is much more to explore.
 
 If you would like additional teaching materials, practical exercises and examples, take a look at the resources from previous workshops.
 
@@ -102,7 +102,7 @@ You can watch the accompanying video here:
 
 The video provides additional context and demonstrates how the different concepts can be applied to a single software project.
 
-## A final note on sustainable research software
+## A final note on sustainable software engineering
 
 Software sustainability is about more than simply writing code that works.
 
@@ -116,7 +116,7 @@ The aim of this workshop is to introduce practical techniques that help make tha
 
 ## Acknowledgements
 
-These materials are intended for teaching and learning about sustainable research software. Please refer to the individual resources and repositories for any additional acknowledgements, licensing information and attribution requirements.
+These materials are intended for teaching and learning about sustainable research software. Please refer to the individual resources and repositories for any additional acknowledgements, information and requirements.
 
-A lot of the content is inspired from materials of previous workshops conducted by Dr Martin Chapman and DRIVE-Health PhD student Saif Latifi. Huge thanks to them!
+A lot of the content is inspired from materials of previous workshops conducted by **Dr Martin Chapman** and DRIVE-Health PhD student **Saif Latifi**. Huge thanks to them!
 
