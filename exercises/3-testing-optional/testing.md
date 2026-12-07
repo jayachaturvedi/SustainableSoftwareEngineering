@@ -1,13 +1,3 @@
-## Learning objectives
-
-By the end of this practical, you should be able to:
-
-- Explain what a unit test is.
-- Write tests using Python's built-in `unittest` framework.
-- Test expected results and invalid inputs.
-- Recognise passing and failing tests.
-- Explain how testing helps make research software more sustainable.
-
 ## Before you start
 
 You will need Python 3. No additional Python packages are required because `unittest` is included in the Python standard library.
