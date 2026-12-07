@@ -8,17 +8,6 @@ You will use the Pythagoras calculator developed during previous practicals. You
 
 You will also explore how Docker can make software easier to install, deploy, share and reproduce.
 
-### Learning objectives
-
-By the end of this practical, you should be able to:
-
-- Explain the difference between a Docker image and a container.
-- Understand the purpose of a Dockerfile.
-- Build a Docker image.
-- Run and manage Docker containers.
-- Understand how to expose application ports.
-- Use Docker Compose to run a multi-container application.
-- Explain how containers contribute to software sustainability.
 
 ### Requirements
 
