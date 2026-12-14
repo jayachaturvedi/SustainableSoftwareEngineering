@@ -779,6 +779,14 @@ You can also inspect the pull request on GitHub to see the discussion and review
 
 How will you revert to a previous version, if needed? 
 
+Hint: You can view your commit history using 
+
+```bash
+git log --oneline
+```
+and follow this by a restore or revert command (see table below). Git doesn't delete the newer versions when you restore an older one. Your previous commits remain in the history, so you can continue to look back at them.
+
+
 ### Key Takeaways
 
 This exercise demonstrates how researchers can contribute to a shared software project without directly changing the main version.
@@ -822,6 +830,12 @@ Combined with good coding practices and clear documentation, version control hel
 | `git push` | Upload local commits to a remote repository |
 | `git pull` | Download and integrate remote changes |
 | `git clone URL` | Copy a remote repository to your computer |
+| `git show COMMIT_ID` | Inspect an older commit |
+| `git checkout COMMIT_ID` | Temporarily view an older commit |
+| `git restore --source=COMMIT_ID FILE` | Restore an individual file |
+| `git revert COMMIT_ID` | Undo a commit while preserving history |
+| `git switch main` | Return to the main branch |
+
 
 ---
 
