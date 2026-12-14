@@ -775,6 +775,10 @@ You should be able to see the history of commits and branches.
 
 You can also inspect the pull request on GitHub to see the discussion and review history.
 
+### Additional Task
+
+How will you revert to a previous version, if needed? 
+
 ### Key Takeaways
 
 This exercise demonstrates how researchers can contribute to a shared software project without directly changing the main version.
