@@ -9,6 +9,15 @@ The workshop introduces five key principles of software sustainability. Each pri
 
 The practical exercises use Python and a Pythagoras calculator as a running example, allowing you to build on the same project as you explore each principle.
 
+## Contents
+
+1. [Repository structure](#repository-structure)
+2. [How to use this repository](#how-to-use-this-repository)
+3. [Running the practical exercises](#running-the-practical-exercises)
+4. [Further learning and additional resources](#further-learning-and-additional-resources)
+5. [A final note on sustainable software engineering](#a-final-note-on-sustainable-software-engineering)
+6. [Acknowledgements](acknowledgements)
+   
 
 ## Repository structure
 
