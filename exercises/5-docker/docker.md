@@ -85,31 +85,50 @@ def calculate_hypotenuse(side_a, side_b):
 ### Create `app.py`
 
 ```python
+# Import the Flask tools needed to create the API and handle requests and responses
 from flask import Flask, request, jsonify
+
+# Import our Pythagoras calculation function from a separate Python file
 from pythagoras import calculate_hypotenuse
 
+# Create the Flask application
 app = Flask(__name__)
 
+# Define the homepage of the API
+# Visiting the root URL (/) displays a simple message
 @app.route("/")
 def home():
     return "Pythagoras API is running"
 
+# Create an API endpoint called /hypotenuse
+# It accepts POST requests containing data about the two side lengths
 @app.route("/hypotenuse", methods=["POST"])
 def hypotenuse():
+
+    # Check that the incoming request contains JSON data
+    # Return an error with status code 415 if it does not
     if not request.is_json:
         return jsonify({"error": "Request body must be JSON"}), 415
 
+    # Retrieve the JSON data from the request
+    # silent=True prevents Flask from raising an error if the JSON is invalid
     data = request.get_json(silent=True)
 
+    # Check that the received JSON data is an object (dictionary)
+    # Return an error with status code 400 if it is not
     if not isinstance(data, dict):
         return jsonify({"error": "Request body must be a JSON object"}), 400
 
+    # Check that both required side lengths have been provided
     if "side_a" not in data or "side_b" not in data:
         return jsonify({"error": "Both side_a and side_b are required"}), 400
 
+    # Extract the two side lengths from the JSON data
     side_a = data["side_a"]
     side_b = data["side_b"]
 
+    # Check that both side lengths are numbers
+    # Booleans are excluded because Python treats True and False as integers
     if (
         isinstance(side_a, bool)
         or isinstance(side_b, bool)
@@ -118,14 +137,23 @@ def hypotenuse():
     ):
         return jsonify({"error": "Side lengths must be numbers"}), 400
 
+    # Check that both side lengths are positive
     if side_a <= 0 or side_b <= 0:
         return jsonify({"error": "Side lengths must be positive"}), 400
 
+    # Call our calculation function to calculate the hypotenuse
     result = calculate_hypotenuse(side_a, side_b)
 
+    # Convert the result into JSON and send it back to the user
     return jsonify({"hypotenuse": result})
 
+# Only run the Flask application when this file is executed directly
 if __name__ == "__main__":
+
+    # Start the API:
+    # host="0.0.0.0" makes it accessible outside the local machine,
+    # which is important when running inside Docker or GitHub Codespaces.
+    # port=5000 specifies the port on which the API will listen.
     app.run(host="0.0.0.0", port=5000)
 ```
 
