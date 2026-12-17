@@ -1,13 +1,27 @@
 import math
 
-var1 = int(input("Enter first number: "))
-var2 = int(input("Enter second number: "))
+# Pythagoras follows the theorem
+# a^2 + b^2 = c^2
+# where c is the hypotenuse 
 
-var3 = var1 * var1
-var4 = var2 * var2
+def compute_hypotenuse(a, b):
+    a_squared = a*a
+    b_squared = b*b
+    c = math.sqrt(a_squared + b_squared)
+    return c
 
-var5 = var3 + var4
+def get_integer(user_message):
+    while True:
+        try: 
+            inp = int(input(user_message))
+            return inp
+        except ValueError:
+            print("Oops!  That was no valid number.  Try again...")
 
-var6 = math.sqrt(var5)
+a = get_integer("Enter first number: ")
+b = get_integer("Enter second number: ")
 
-print(var6)
+# applying Pythagoras to compute the hypotense 
+hyp = compute_hypotenuse(a, b)
+
+print(hyp)
