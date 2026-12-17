@@ -25,3 +25,6 @@ b = get_integer("Enter second number: ")
 hyp = compute_hypotenuse(a, b)
 
 print(hyp)
+
+area = (a * b) / 2
+print("Area of the triangle is: ", area)
