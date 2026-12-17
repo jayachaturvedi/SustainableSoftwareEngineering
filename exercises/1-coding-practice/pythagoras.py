@@ -11,7 +11,7 @@ def compute_hypotenuse(a, b):
     return c
 
 def get_integer(user_message):
-    while True:
+    while True: # Not sure if this is meant to be here, lemme come back to this
         try: 
             inp = int(input(user_message))
             return inp
