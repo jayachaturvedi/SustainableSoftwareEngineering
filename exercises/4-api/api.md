@@ -541,21 +541,31 @@ Create a new file called `client.js`.
 Add the following code:
 
 ```javascript
+// Define an asynchronous function to calculate the hypotenuse
 async function calculateHypotenuse() {
 
+    // Send an HTTP POST request to the Flask API
     const response = await fetch("http://127.0.0.1:5000/hypotenuse", {
+
+        // Specify the HTTP request method
         method: "POST",
+
+        // Tell the API that the data being sent is in JSON format
         headers: {
             "Content-Type": "application/json"
         },
+
+        // Convert the two side lengths into a JSON string to send to the API
         body: JSON.stringify({
             side_a: 3,
             side_b: 4
         })
     });
 
+    // Wait for the API response and convert the returned JSON into a JavaScript object
     const result = await response.json();
 
+    // Display the result in the browser's developer console
     console.log(result);
 }
 ```
@@ -597,7 +607,7 @@ You should see the response:
 
 If you are using Codespaces, replace the URL in the JavaScript with the forwarded URL for port 5000.
 
-### Think about it
+### Important Consideration
 
 The client is written in JavaScript, while the service is written in Python.
 
