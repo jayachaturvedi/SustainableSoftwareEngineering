@@ -788,6 +788,7 @@ A sustainable service therefore needs to be designed with its users and long-ter
 | `python app.py` | Start the Flask application |
 | `curl` | Send an HTTP request from the terminal |
 | `Ctrl + C` | Stop the Flask server |
+| `deactivate` | Deactivate the virtual environment |
 
 ## Key takeaway
 
