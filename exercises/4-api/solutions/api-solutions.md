@@ -473,7 +473,254 @@ Expected status code: `415`.
 
 ---
 
-## 9. Optional: Automated API tests
+## 9. Optional: Build a webpage
+
+### Extension Solution: Building an HTML Interface for the Pythagoras Calculator API
+
+We can build a simple browser-based interface using HTML, CSS and JavaScript. The JavaScript `fetch()` API will communicate with our calculator backend.
+
+The calculator takes two sides of a right-angled triangle (`a` and `b`) and returns the hypotenuse (`c`) using Pythagoras' theorem.
+
+#### 1. Create the HTML interface
+
+Create a file named `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pythagoras Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pythagoras Calculator</h1>
+
+    <p>
+        Enter the lengths of sides a and b to calculate
+        the hypotenuse (side c).
+    </p>
+
+    <form id="calculatorForm">
+        <label for="sideA">Side a:</label>
+        <input
+            type="number"
+            id="sideA"
+            step="any"
+            min="0"
+            placeholder="Enter side a"
+            required
+        >
+
+        <label for="sideB">Side b:</label>
+        <input
+            type="number"
+            id="sideB"
+            step="any"
+            min="0"
+            placeholder="Enter side b"
+            required
+        >
+
+        <button type="submit">Calculate side c</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        // JavaScript will go here
+    </script>
+</body>
+</html>
+```
+
+#### 2. Connect the frontend to the API
+
+Inside the `script` element, add the following JavaScript:
+
+```javascript
+const form = document.getElementById("calculatorForm");
+const resultDiv = document.getElementById("result");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const a = Number(document.getElementById("sideA").value);
+    const b = Number(document.getElementById("sideB").value);
+
+    resultDiv.textContent = "Calculating...";
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/calculate",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    a: a,
+                    b: b
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Unable to calculate the hypotenuse"
+            );
+        }
+
+        resultDiv.textContent = "Side c = " + data.c;
+
+    } catch (error) {
+        resultDiv.textContent = "Error: " + error.message;
+    }
+});
+```
+
+**Important:** This example assumes that the calculator API:
+- Runs at `http://localhost:5000`.
+- Exposes a POST endpoint at `/calculate`.
+- Accepts a JSON request containing `a` and `b`.
+- Returns a JSON response containing `c`.
+
+For example, a request might look like:
+
+```json
+{
+    "a": 3,
+    "b": 4
+}
+```
+
+And the API response might look like:
+
+```json
+{
+    "c": 5
+}
+```
+
+Adjust the URL, endpoint and response field names to match the API implemented in the practical.
+
+#### 3. Enable CORS if necessary
+
+If the HTML page is served from a different origin (for example, a different port) from the API, the browser may block requests because of Cross-Origin Resource Sharing (CORS).
+
+For a Flask API, install Flask-CORS:
+
+```bash
+pip install flask-cors
+```
+
+Add the following to your Flask application:
+
+```python
+from flask_cors import CORS
+
+app = Flask(__name__)
+CORS(app)
+```
+
+This allows the browser-based frontend to communicate with the API from a different origin. In a production application, configure CORS to allow only trusted origins.
+
+#### 4. Run and test the application
+
+1. Start your calculator API:
+
+```bash
+python app.py
+```
+
+2. Open `index.html` in a browser, or serve it using a local development server.
+3. Enter values for sides `a` and `b`.
+4. Click **Calculate side c**.
+5. Verify that the hypotenuse returned by the API appears on the page.
+
+Test the following cases:
+
+| Side a | Side b | Expected side c |
+|---:|---:|---:|
+| 3 | 4 | 5 |
+| 5 | 12 | 13 |
+| 6 | 8 | 10 |
+| 1 | 1 | 1.4142 (approximately) |
+| 0 | 4 | Depends on API validation |
+| -3 | 4 | Should return a validation error |
+
+Also test what happens when:
+- The API is unavailable.
+- Invalid input is provided.
+- The API returns an error response.
+
+#### 5. Understanding the architecture
+
+The application now has two distinct components:
+
+- **Frontend:** HTML, CSS and JavaScript provide the user interface and collect the side lengths.
+- **Backend:** The calculator API receives HTTP requests, calculates the hypotenuse and returns a JSON response.
+
+The communication flow is:
+
+```text
+User
+  |
+  v
+HTML Interface
+  |
+  v
+JavaScript (fetch)
+  |
+  | HTTP POST request (JSON)
+  v
+Pythagoras Calculator API
+  |
+  v
+Calculate hypotenuse
+  |
+  v
+JSON Response
+  |
+  v
+JavaScript updates HTML
+  |
+  v
+User sees side c
+```
+
+This demonstrates how an API can be consumed by a separate frontend application without implementing the calculation logic in the browser.
+
+
+## 10. Optional: Automated API tests
 
 Flask provides a built-in test client. It allows requests to be made against the application without manually starting the server.
 
