@@ -349,16 +349,38 @@ We will use a command-line tool called `curl`.
 
 `curl` allows us to send HTTP requests from the terminal without needing to create a separate application or webpage.
 
+**Note for Windows users:**
+
+If you are using Windows PowerShell, use `curl.exe` instead of `curl`.
+
+PowerShell has its own command called `curl`, which is an alias for a different tool. Using `curl.exe` ensures that you run the actual curl program.
+
+Also note the differences in command formatting:
+- Use a backtick (`` ` ``) instead of `\` to continue a command onto another line.
+- Escape double quotes in the JSON data using `\"`.
+
+If you are using GitHub Codespaces or a Bash terminal in VS Code, use the macOS/Linux version instead.
+
 ### Send your first request
 
 Keep Flask running in your first terminal.
 
-Open a **second terminal** (make sure you are in the same folder, and the activate the venv again since this is where it is running) and enter:
+Open a **second terminal** (make sure you are in the same project folder).
+
+**macOS / Linux / GitHub Codespaces:**
 
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
   -H "Content-Type: application/json" \
   -d '{"side_a": 3, "side_b": 4}'
+```
+
+**Windows PowerShell:**
+
+```powershell
+curl.exe -X POST http://127.0.0.1:5000/hypotenuse `
+  -H "Content-Type: application/json" `
+  -d '{\"side_a\": 3, \"side_b\": 4}'
 ```
 
 You should receive:
@@ -392,10 +414,21 @@ Change the values in your `curl` command and see what happens.
 
 For example:
 
+**macOS / Linux / GitHub Codespaces:**
+
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
   -H "Content-Type: application/json" \
   -d '{"side_a": 5, "side_b": 12}'
+```
+
+**Windows PowerShell:**
+
+
+```powershell
+curl.exe -X POST http://127.0.0.1:5000/hypotenuse `
+  -H "Content-Type: application/json" `
+  -d '{\"side_a\": 5, \"side_b\": 12}'
 ```
 
 Expected result:
@@ -506,19 +539,41 @@ Once you have improved your route, try the following requests.
 
 For example, to test a missing side, run:
 
+**macOS / Linux / GitHub Codespaces:**
+
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
   -H "Content-Type: application/json" \
   -d '{"side_a": 3}'
 ```
 
+**Windows PowerShell:**
+
+
+```powershell
+curl.exe -X POST http://127.0.0.1:5000/hypotenuse `
+  -H "Content-Type: application/json" `
+  -d '{\"side_a\": 3}'
+```
+
 To test a non-numeric value:
+
+**macOS / Linux / GitHub Codespaces:**
 
 ```bash
 curl -X POST http://127.0.0.1:5000/hypotenuse \
   -H "Content-Type: application/json" \
   -d '{"side_a": "three", "side_b": 4}'
 ```
+
+**Windows PowerShell:**
+
+```powershell
+curl.exe -X POST http://127.0.0.1:5000/hypotenuse `
+  -H "Content-Type: application/json" `
+  -d '{\"side_a\": \"three\", \"side_b\": 4}'
+```
+
 
 If you are using Codespaces, remember to use your forwarded port URL instead of `127.0.0.1`.
 
