@@ -619,6 +619,9 @@ This is the key idea behind interoperability.
 
 ## 8. Further extension: Create a webpage
 
+
+So far, you have interacted with your calculator API using tools such as `curl`. In this extension, you will build a simple HTML interface that allows users to interact with your calculator through a web browser.
+
 If you want to go further, create an `index.html` file containing a button that calls your JavaScript function.
 
 You can then build a simple webpage that uses your Flask API to perform the calculation.
@@ -669,10 +672,6 @@ CORS(app)
 ```
 
 `CORS(app)` allows cross-origin requests during this exercise. For a deployed application, you should restrict the permitted origins rather than allowing every origin.
-
-
-So far, you have interacted with your calculator API using tools such as `curl`. In this extension, you will build a simple HTML interface that allows users to interact with your calculator through a web browser.
-
 
 
 
