@@ -617,11 +617,30 @@ They use HTTP requests and JSON responses. The JavaScript application does not n
 
 This is the key idea behind interoperability.
 
-### Further extension: Create a webpage
+## 8. Further extension: Create a webpage
 
 If you want to go further, create an `index.html` file containing a button that calls your JavaScript function.
 
 You can then build a simple webpage that uses your Flask API to perform the calculation.
+
+**Your task:**
+
+Create a simple HTML page that:
+- Provides two input fields for the numbers to be used in the calculation.
+- Includes a button to submit the calculation.
+- Displays the result returned by your calculator API on the page.
+- Handles errors returned by the API and displays an appropriate message.
+
+**Hints:**
+- Create an `index.html` file for your interface.
+- Use HTML forms and input elements to collect the user's numbers and operation.
+- Use JavaScript's `fetch()` function to send a request to your API.
+- Use the appropriate HTTP method and request format expected by your API.
+- Convert the API response into a format that JavaScript can use.
+- Update an element on the page to display the result.
+- Remember to handle unsuccessful responses and network errors.
+
+The goal is to separate the frontent (HTML, CSS and JavaScript) from the backend (your calculator API), with the frontend communicating with the backend over HTTP.
 
 **Note:** If the webpage and Flask API are running on different origins (for example, different ports), the browser may block the request because of CORS (Cross-Origin Resource Sharing).
 
@@ -652,28 +671,9 @@ CORS(app)
 `CORS(app)` allows cross-origin requests during this exercise. For a deployed application, you should restrict the permitted origins rather than allowing every origin.
 
 
-## 8. Further extension: Build an interface for your API using html
-
 So far, you have interacted with your calculator API using tools such as `curl`. In this extension, you will build a simple HTML interface that allows users to interact with your calculator through a web browser.
 
-**Your task:**
 
-Create a simple HTML page that:
-- Provides two input fields for the numbers to be used in the calculation.
-- Includes a button to submit the calculation.
-- Displays the result returned by your calculator API on the page.
-- Handles errors returned by the API and displays an appropriate message.
-
-**Hints:**
-- Create an `index.html` file for your interface.
-- Use HTML forms and input elements to collect the user's numbers and operation.
-- Use JavaScript's `fetch()` function to send a request to your API.
-- Use the appropriate HTTP method and request format expected by your API.
-- Convert the API response into a format that JavaScript can use.
-- Update an element on the page to display the result.
-- Remember to handle unsuccessful responses and network errors.
-
-The goal is to separate the frontent (HTML, CSS and JavaScript) from the backend (your calculator API), with the frontend communicating with the backend over HTTP.
 
 
 ---
