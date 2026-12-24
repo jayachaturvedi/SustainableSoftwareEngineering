@@ -624,7 +624,7 @@ async function calculateHypotenuse() {
     console.log(result);
 }
 ```
-For Codespaces, the fetch will direct to https://supreme-spork-vp7g6wqq64xwfvp7-5000.app.github.dev/hypotenuse
+For Codespaces, the fetch will direct to https://supreme-spork-vp7g6wqq64xwfvp7-5000.app.github.dev/hypotenuse (Your link might be different to this one)
 
 
 ### Understanding the JavaScript
